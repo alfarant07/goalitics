@@ -36,3 +36,53 @@ JOIN user_tracks_team ut ON ut.u_id = u.u_id
 JOIN team t ON t.team_id = ut.team_id
 WHERE u.u_id = 5
 ORDER BY t.name;
+
+-- top team in each league season
+WITH standings AS (
+    SELECT l.name AS league, s.year, t.name AS team, le.points,
+           RANK() OVER (PARTITION BY s.season_id ORDER BY le.points DESC) AS place
+    FROM league_entry le
+    JOIN season s ON s.season_id = le.season_id
+    JOIN league l ON l.league_id = s.league_id
+    JOIN team t ON t.team_id = le.team_id
+)
+SELECT league, year, team, points
+FROM standings
+WHERE place = 1
+ORDER BY league, year;
+
+-- players with no stats on teams that users follow
+SELECT p.name AS player, t.name AS team
+FROM player p
+JOIN team t ON t.team_id = p.team_id
+LEFT JOIN player_stat ps ON ps.player_id = p.player_id
+WHERE ps.player_id IS NULL
+  AND p.team_id IN (SELECT team_id FROM user_tracks_team);
+
+-- view of games with team and league names
+CREATE OR REPLACE VIEW game_details AS
+SELECT g.game_id, l.name AS league, s.year, g.game_date,
+       h.name AS home_team, a.name AS away_team,
+       g.home_score, g.away_score
+FROM game g
+JOIN season s ON s.season_id = g.season_id
+JOIN league l ON l.league_id = s.league_id
+JOIN team h ON h.team_id = g.home_team_id
+JOIN team a ON a.team_id = g.away_team_id;
+
+-- teams with at least 2 home games, using the view
+SELECT home_team, COUNT(*) AS home_games
+FROM game_details
+GROUP BY home_team
+HAVING COUNT(*) >= 2
+ORDER BY home_games DESC;
+
+-- add a game and update points together
+START TRANSACTION;
+INSERT INTO game (season_id, game_date, home_team_id, away_team_id, home_score, away_score)
+VALUES (3, '2024-04-23', 2, 4, 5, 0);
+UPDATE league_entry SET points = points + 3
+WHERE season_id = 3 AND team_id = 2;
+COMMIT;
+
+SELECT * FROM game_details WHERE home_team = 'Arsenal';
