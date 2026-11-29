@@ -86,3 +86,46 @@ WHERE season_id = 3 AND team_id = 2;
 COMMIT;
 
 SELECT * FROM game_details WHERE home_team = 'Arsenal';
+
+-- top 2 highest scoring home games for each team
+WITH team_games AS (
+    SELECT t.name AS team, g.game_date, g.home_score,
+           ROW_NUMBER() OVER (PARTITION BY t.team_id ORDER BY g.home_score DESC, g.game_date DESC) AS rn
+    FROM team t
+    JOIN game g ON t.team_id = g.home_team_id
+)
+SELECT team, game_date, home_score, rn
+FROM team_games
+WHERE rn <= 2
+ORDER BY team, rn;
+
+-- teams with no user followers
+SELECT t.team_id, t.name AS team_name, t.country
+FROM team t
+LEFT JOIN user_tracks_team utt ON t.team_id = utt.team_id
+WHERE utt.u_id IS NULL
+ORDER BY t.name;
+
+-- leagues with at least 3 teams
+SELECT sp.name AS sport, l.name AS league, COUNT(DISTINCT le.team_id) AS teams_count
+FROM sport sp
+JOIN league l ON sp.sport_id = l.sport_id
+JOIN season s ON l.league_id = s.league_id
+JOIN league_entry le ON s.season_id = le.season_id
+GROUP BY sp.sport_id, sp.name, l.league_id, l.name
+HAVING COUNT(DISTINCT le.team_id) >= 3
+ORDER BY teams_count DESC, l.name;
+
+-- teams with points above the season average
+SELECT s.year, l.name AS league, t.name AS team, le.points,
+       ROUND((SELECT AVG(points) FROM league_entry WHERE season_id = le.season_id), 1) AS season_avg
+FROM league_entry le
+JOIN season s ON le.season_id = s.season_id
+JOIN league l ON s.league_id = l.league_id
+JOIN team t ON le.team_id = t.team_id
+WHERE le.points > (
+    SELECT AVG(points)
+    FROM league_entry
+    WHERE season_id = le.season_id
+)
+ORDER BY s.season_id, le.points DESC;
