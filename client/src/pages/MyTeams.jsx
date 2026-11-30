@@ -10,14 +10,14 @@ export default function MyTeams({ username, teams, players }) {
       </h1>
 
       <h2 className="mt-8 mb-3 font-display text-sm tracking-wider text-violet-pale uppercase">My teams</h2>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {teams.map((t) => <TeamCard key={t.id} team={t} />)}
       </div>
 
       {players.length > 0 && (
         <>
           <h2 className="mt-10 mb-3 font-display text-sm tracking-wider text-violet-pale uppercase">Tracked players</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {players.map((p) => (
               <li key={p.id} className="card flex items-center justify-between gap-3 px-4 py-3">
                 <span className="min-w-0">

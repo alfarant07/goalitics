@@ -24,7 +24,7 @@ export default function TeamLogo({ team, size = 40 }) {
       height={size}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="shrink-0 object-contain"
+      className="shrink-0 object-contain drop-shadow-[0_0_1.5px_rgba(255,255,255,0.75)]"
       style={{ width: size, height: size }}
     />
   )

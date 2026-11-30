@@ -6,7 +6,7 @@ import Welcome from './Welcome'
 
 function LoadingTeams() {
   return (
-    <main className="mx-auto grid max-w-6xl gap-4 px-4 py-12 md:grid-cols-2" aria-busy="true">
+    <main className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-12 md:grid-cols-2" aria-busy="true">
       <div className="card h-24 animate-pulse" />
       <div className="card h-24 animate-pulse" />
     </main>

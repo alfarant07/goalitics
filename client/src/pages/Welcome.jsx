@@ -53,7 +53,7 @@ export default function Welcome({ api, onGetStarted }) {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-20 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 pb-20 md:grid-cols-3">
         {!data ? (
           <><Skeleton /><Skeleton /><Skeleton /></>
         ) : (
