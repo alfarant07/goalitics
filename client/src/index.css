@@ -1,45 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0A0A14;
-  --color-violet: #8B5CF6;
-  --color-violet-light: #A78BFA;
-  --color-violet-pale: #C4B5FD;
-  --color-cyan: #06B6D4;
-  --color-cyan-light: #22D3EE;
-  --color-fg: #E5E7EB;
-  --color-muted: #9CA3AF;
+  --color-ink: #0B0B0B;
+  --color-page: #FFFFFF;
+  --color-fg: #111111;
+  --color-muted: #4B5563;
+  --color-line: #E5E7EB;
+  --color-pitch: #15803D;
+  --color-pitch-dark: #166534;
+  --color-pitch-light: #22C55E;
+  --color-pitch-tint: #F0FDF4;
   --font-display: "Russo One", sans-serif;
   --font-body: "Chakra Petch", sans-serif;
 }
 
 @layer base {
   body {
-    @apply bg-ink text-fg font-body antialiased min-h-svh;
+    @apply bg-page text-fg font-body antialiased min-h-svh;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-cyan-light;
+    @apply outline-2 outline-offset-2 outline-pitch;
   }
   button, a {
     @apply cursor-pointer;
   }
 }
 
-@utility text-gradient {
-  background: linear-gradient(90deg, var(--color-violet-light), var(--color-cyan-light));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility bg-gradient-brand {
-  background: linear-gradient(90deg, var(--color-violet), var(--color-cyan));
-}
-
 @utility card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: var(--color-page);
+  border: 1px solid var(--color-line);
   border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 @media (prefers-reduced-motion: reduce) {

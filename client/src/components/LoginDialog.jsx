@@ -3,7 +3,7 @@ import { useAuth } from '../auth/AuthContext'
 import { LogoMark } from './Logo'
 
 const inputClass =
-  'w-full rounded-lg border border-violet/40 bg-white/5 px-3 py-2.5 text-fg placeholder:text-muted/60 focus:border-cyan-light focus:outline-none'
+  'w-full rounded-lg border border-line bg-white px-3 py-2.5 text-fg placeholder:text-muted/60 focus:border-pitch focus:outline-none'
 
 export default function LoginDialog({ open, onClose }) {
   const { login } = useAuth()
@@ -41,7 +41,7 @@ export default function LoginDialog({ open, onClose }) {
       ref={ref}
       onClose={onClose}
       aria-labelledby="login-title"
-      className="card m-auto w-[min(24rem,calc(100%-2rem))] bg-ink p-6 text-fg backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="card m-auto w-[min(24rem,calc(100%-2rem))] p-6 text-fg backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       <div className="mb-5 flex items-center justify-between">
         <h2 id="login-title" className="flex items-center gap-2 font-display text-xl">
@@ -68,14 +68,14 @@ export default function LoginDialog({ open, onClose }) {
           <input name="password" type="password" required autoComplete="current-password" className={inputClass} />
         </label>
         {error && (
-          <p role="alert" className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+          <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
           </p>
         )}
         <button
           type="submit"
           disabled={pending}
-          className="bg-gradient-brand rounded-lg py-2.5 font-semibold text-white transition-opacity duration-200 hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+          className="rounded-lg bg-pitch py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-pitch-dark disabled:cursor-wait disabled:opacity-60"
         >
           {pending ? 'Logging in…' : 'Log in'}
         </button>

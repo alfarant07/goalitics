@@ -46,7 +46,13 @@ test('tracked players use headline stat', async () => {
 test('welcome data', async () => {
   const w = await getWelcomeData()
   expect(w.leagues.map((l) => l.name)).toEqual(['Premier League', 'NBA', 'NFL'])
-  expect(w.results).toHaveLength(3)
-  expect(w.results[0]).toMatchObject({ date: '2024-04-21', home: 'Real Madrid', away: 'Barcelona', homeScore: 3, awayScore: 2 })
+  expect(w.leagues[0]).toMatchObject({ logo: '/logos/leagues/1.png', abbr: 'PL' })
+  expect(w.results).toHaveLength(6)
+  expect(w.results.map((r) => r.date)).toEqual(['2024-04-21', '2024-04-09', '2024-03-31', '2024-03-30', '2024-03-10', '2024-03-03'])
+  expect(w.results[0]).toMatchObject({
+    date: '2024-04-21', homeScore: 3, awayScore: 2,
+    home: { name: 'Real Madrid', logo: '/logos/5.png', abbr: 'RMA' },
+    away: { name: 'Barcelona', logo: '/logos/6.png', abbr: 'BAR' },
+  })
   expect(w.topPlayers.map((p) => [p.name, p.goals])).toEqual([['Harry Kane', 36], ['Erling Haaland', 27], ['Lautaro Martinez', 24]])
 })

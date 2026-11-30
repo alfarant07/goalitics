@@ -8,9 +8,19 @@ const SEED_PASSWORD = 'password123'
 const POINTS_SPORTS = [1, 5] // Soccer, Ice Hockey use league points; others store wins
 const HEADLINE_STATS = ['goals', 'ppg', 'home_runs', 'passing_touchdowns']
 const WELCOME_LEAGUES = [1, 7, 14]
+const WELCOME_RESULTS = 6
 
 const byId = (rows, key, id) => rows.find((r) => r[key] === id)
 const teamName = (db, id) => byId(db.team, 'team_id', id)?.name
+const teamInfo = (db, id) => ({
+  id,
+  name: teamName(db, id),
+  logo: `/logos/${id}.png`,
+  ...(teamStyle[id] ?? { abbr: '?', colors: ['#111111', '#FFFFFF'] }),
+})
+// "Premier League" -> "PL"; single words keep their first 4 letters ("NBA")
+const initials = (name) =>
+  name.includes(' ') ? name.split(' ').map((w) => w[0]).join('').toUpperCase() : name.slice(0, 4).toUpperCase()
 
 export async function login(username, password, db = seed) {
   const user = byId(db.app_user, 'username', username)
@@ -45,10 +55,7 @@ export async function getTrackedTeams(userId, db = seed) {
   return db.user_tracks_team
     .filter((t) => t.u_id === userId)
     .map(({ team_id }) => ({
-      id: team_id,
-      name: teamName(db, team_id),
-      logo: `/logos/${team_id}.png`,
-      ...(teamStyle[team_id] ?? { abbr: '?', colors: ['#8B5CF6', '#06B6D4'] }),
+      ...teamInfo(db, team_id),
       ...standing(db, team_id),
       lastResult: lastResult(db, team_id),
     }))
@@ -74,14 +81,17 @@ export async function getTrackedPlayers(userId, db = seed) {
 export async function getWelcomeData(db = seed) {
   const leagues = WELCOME_LEAGUES.map((id) => {
     const l = byId(db.league, 'league_id', id)
-    return { id, name: l.name, sport: byId(db.sport, 'sport_id', l.sport_id).name }
+    return {
+      id, name: l.name, sport: byId(db.sport, 'sport_id', l.sport_id).name,
+      logo: `/logos/leagues/${id}.png`, abbr: initials(l.name), colors: ['#111111', '#FFFFFF'],
+    }
   })
   const results = [...db.game]
     .sort((a, b) => b.game_date.localeCompare(a.game_date))
-    .slice(0, 3)
+    .slice(0, WELCOME_RESULTS)
     .map((g) => ({
       id: g.game_id, date: g.game_date,
-      home: teamName(db, g.home_team_id), away: teamName(db, g.away_team_id),
+      home: teamInfo(db, g.home_team_id), away: teamInfo(db, g.away_team_id),
       homeScore: g.home_score, awayScore: g.away_score,
     }))
   const topPlayers = db.player_stat

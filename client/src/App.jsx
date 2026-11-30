@@ -13,7 +13,7 @@ export default function App() {
     <>
       <Navbar onLoginClick={openLogin} />
       <Routes>
-        <Route path="/" element={<Home onGetStarted={openLogin} />} />
+        <Route path="/" element={<Home />} />
         <Route path="/leagues" element={<ComingSoon title="Leagues" />} />
         <Route path="/sports" element={<ComingSoon title="Sports" />} />
         <Route path="/teams" element={<ComingSoon title="Teams" />} />

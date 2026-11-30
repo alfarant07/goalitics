@@ -10,19 +10,21 @@ const renderHome = (overrides = {}) =>
   render(
     <MemoryRouter>
       <AuthProvider>
-        <Home onGetStarted={() => {}} api={{ ...api, ...overrides }} />
+        <Home api={{ ...api, ...overrides }} />
       </AuthProvider>
     </MemoryRouter>,
   )
 
 beforeEach(() => localStorage.clear())
 
-test('logged out shows the welcome page with preview data', async () => {
+test('logged out shows the welcome page with preview data and logos', async () => {
   renderHome()
-  expect(screen.getByRole('heading', { name: 'Every league. Every stat.' })).toBeInTheDocument()
-  expect(await screen.findByText('Premier League')).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Latest results' })).toBeInTheDocument()
+  expect(screen.queryByText('Every league. Every stat.')).toBeNull()
+  expect(screen.getByText('Premier League')).toBeInTheDocument()
   expect(screen.getByText('Harry Kane')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Browse leagues' })).toHaveAttribute('href', '/leagues')
+  expect(screen.getByRole('img', { name: 'Premier League logo' })).toHaveAttribute('src', '/logos/leagues/1.png')
+  expect(screen.getAllByRole('img', { name: 'Real Madrid logo' })[0]).toHaveAttribute('src', '/logos/5.png')
 })
 
 test('logged in with tracked teams shows My Teams', async () => {
@@ -40,7 +42,7 @@ test('logged in with tracked teams shows My Teams', async () => {
 test('logged in with zero tracked teams shows the welcome page', async () => {
   loginAs(1, 'alex_smith')
   renderHome({ getTrackedTeams: async () => [] })
-  expect(await screen.findByRole('heading', { name: 'Every league. Every stat.' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Latest results' })).toBeInTheDocument()
 })
 
 test('missing game and missing standing render placeholders', async () => {

@@ -13,7 +13,7 @@ function LoadingTeams() {
   )
 }
 
-export default function Home({ onGetStarted, api = defaultApi }) {
+export default function Home({ api = defaultApi }) {
   const { user } = useAuth()
   const [mine, setMine] = useState(null) // { userId, teams, players }
 
@@ -30,5 +30,5 @@ export default function Home({ onGetStarted, api = defaultApi }) {
     if (mine?.userId !== user.id) return <LoadingTeams />
     if (mine.teams.length) return <MyTeams username={user.username} teams={mine.teams} players={mine.players} />
   }
-  return <Welcome api={api} onGetStarted={onGetStarted} />
+  return <Welcome api={api} />
 }
