@@ -3,8 +3,7 @@ import { Route, Routes } from 'react-router'
 import LoginDialog from './components/LoginDialog'
 import Navbar from './components/Navbar'
 import ComingSoon from './pages/ComingSoon'
-
-const Home = () => <main />
+import Home from './pages/Home'
 
 export default function App() {
   const [loginOpen, setLoginOpen] = useState(false)
