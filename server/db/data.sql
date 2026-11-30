@@ -101,29 +101,31 @@ INSERT INTO team (team_id, name, country, player_limit) VALUES
     (24, 'Florida Panthers', 'USA', 25),
     (25, 'Chicago Bulls', 'USA', 18);
 
+-- every seed user's password is: password123 (bcrypt, cost 10)
 INSERT INTO app_user (u_id, username, email, password) VALUES
-    (1, 'alex_smith', 'alex@example.com', 'hash_pw_123'),
-    (2, 'sarah_j', 'sarah@example.com', 'hash_pw_456'),
-    (3, 'mike_b', 'mike@example.com', 'hash_pw_789'),
-    (4, 'emily_d', 'emily@example.com', 'hash_pw_101'),
-    (5, 'carlos_m', 'carlos@example.com', 'hash_pw_102'),
-    (6, 'david_k', 'david@example.com', 'hash_pw_103'),
-    (7, 'jessica_w', 'jess@example.com', 'hash_pw_104'),
-    (8, 'daniel_r', 'dan@example.com', 'hash_pw_105'),
-    (9, 'ashley_t', 'ashley@example.com', 'hash_pw_106'),
-    (10, 'brian_h', 'brian@example.com', 'hash_pw_107'),
-    (11, 'olivia_p', 'olivia@example.com', 'hash_pw_108'),
-    (12, 'ethan_g', 'ethan@example.com', 'hash_pw_109'),
-    (13, 'sophia_l', 'sophia@example.com', 'hash_pw_110'),
-    (14, 'liam_c', 'liam@example.com', 'hash_pw_111'),
-    (15, 'charlotte_a', 'charlotte@example.com', 'hash_pw_112'),
-    (16, 'lucas_v', 'lucas@example.com', 'hash_pw_113'),
-    (17, 'mia_n', 'mia@example.com', 'hash_pw_114'),
-    (18, 'noah_f', 'noah@example.com', 'hash_pw_115'),
-    (19, 'ava_s', 'ava@example.com', 'hash_pw_116'),
-    (20, 'william_y', 'william@example.com', 'hash_pw_117'),
-    (21, 'isabella_z', 'isabella@example.com', 'hash_pw_118');
+    (1, 'alex_smith', 'alex@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (2, 'sarah_j', 'sarah@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (3, 'mike_b', 'mike@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (4, 'emily_d', 'emily@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (5, 'carlos_m', 'carlos@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (6, 'david_k', 'david@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (7, 'jessica_w', 'jess@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (8, 'daniel_r', 'dan@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (9, 'ashley_t', 'ashley@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (10, 'brian_h', 'brian@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (11, 'olivia_p', 'olivia@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (12, 'ethan_g', 'ethan@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (13, 'sophia_l', 'sophia@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (14, 'liam_c', 'liam@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (15, 'charlotte_a', 'charlotte@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (16, 'lucas_v', 'lucas@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (17, 'mia_n', 'mia@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (18, 'noah_f', 'noah@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (19, 'ava_s', 'ava@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (20, 'william_y', 'william@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC'),
+    (21, 'isabella_z', 'isabella@example.com', '$2b$10$HnVXhPmxFrEgs9vKNPEQNur5m6zkykA2pAY/d664c7kQ3VJi10YxC');
 
+-- points = league points; NBA/MLB/NFL have no points system, so points = wins
 INSERT INTO league_entry (season_id, team_id, points) VALUES
     (3, 1, 91),
     (3, 2, 89),
@@ -152,7 +154,8 @@ INSERT INTO league_entry (season_id, team_id, points) VALUES
     (17, 17, 46),
     (17, 18, 46),
     (17, 25, 39),
-	(14, 13, 67),
+    (13, 12, 76),
+    (14, 13, 67),
     (14, 14, 52),
     (20, 19, 82),
     (20, 20, 100),
@@ -193,6 +196,7 @@ INSERT INTO player (player_id, name, team_id) VALUES
     (29, 'Patrick Mahomes', 21),
     (30, 'Travis Kelce', 21);
 
+-- all player_stat values are from the 2023 season (2023-24 for leagues spanning two years)
 INSERT INTO player_stat (player_id, stat_name, value) VALUES
     (1, 'goals', 27.0),
     (1, 'assists', 5.0),
@@ -218,8 +222,8 @@ INSERT INTO player_stat (player_id, stat_name, value) VALUES
     (13, 'goals', 36.0),
     (13, 'assists', 8.0),
     (17, 'goals', 24.0),
-    (19, 'goals', 20.0),
-    (19, 'assists', 16.0),
+    (19, 'goals', 1.0),
+    (19, 'assists', 2.0),
     (21, 'ppg', 26.9),
     (21, 'rpg', 8.1),
     (22, 'ppg', 23.0),
@@ -227,8 +231,8 @@ INSERT INTO player_stat (player_id, stat_name, value) VALUES
     (23, 'rpg', 7.3),
     (23, 'apg', 8.3),
     (25, 'ppg', 26.4),
-    (27, 'home_runs', 58.0),
-    (28, 'home_runs', 54.0),
+    (27, 'home_runs', 37.0),
+    (28, 'home_runs', 44.0),
     (29, 'passing_touchdowns', 27.0);
 
 INSERT INTO game (game_id, season_id, game_date, home_team_id, away_team_id, home_score, away_score) VALUES
