@@ -22,3 +22,5 @@ coverage/
 .pytest_cache/
 .venv/
 venv/
+
+.superpowers/
