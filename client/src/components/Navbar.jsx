@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { NavLink } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import Logo from './Logo'
@@ -47,7 +48,6 @@ function AccountMenu({ user, logout }) {
       <button
         type="button"
         aria-label="Account menu"
-        aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="bg-gradient-brand grid size-10 place-items-center rounded-full text-sm font-semibold text-white"
@@ -55,11 +55,10 @@ function AccountMenu({ user, logout }) {
         {initials(user.username)}
       </button>
       {open && (
-        <div role="menu" className="card absolute right-0 mt-2 w-44 bg-ink p-1 shadow-lg shadow-violet/20">
+        <div className="card absolute right-0 mt-2 w-44 bg-ink p-1 shadow-lg shadow-violet/20">
           <p className="px-3 py-2 text-xs text-muted">Signed in as {user.username}</p>
           <button
             type="button"
-            role="menuitem"
             onClick={logout}
             className="w-full rounded-md px-3 py-2 text-left text-sm hover:bg-white/10"
           >
@@ -74,6 +73,13 @@ function AccountMenu({ user, logout }) {
 export default function Navbar({ onLoginClick }) {
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  const loginRef = useRef(null)
+
+  // the focused Log out button unmounts; hand focus to the Log in button that replaces it
+  const handleLogout = () => {
+    flushSync(logout)
+    loginRef.current?.focus()
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-violet/40 bg-ink/80 backdrop-blur">
@@ -86,9 +92,10 @@ export default function Navbar({ onLoginClick }) {
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           {user ? (
-            <AccountMenu user={user} logout={logout} />
+            <AccountMenu user={user} logout={handleLogout} />
           ) : (
             <button
+              ref={loginRef}
               type="button"
               aria-label="Log in"
               onClick={onLoginClick}

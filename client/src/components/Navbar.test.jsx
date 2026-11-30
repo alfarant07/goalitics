@@ -36,8 +36,9 @@ test('logged in: initials, account menu, log out', async () => {
   const account = screen.getByRole('button', { name: 'Account menu' })
   expect(account).toHaveTextContent('AS')
   await userEvent.click(account)
-  await userEvent.click(screen.getByRole('menuitem', { name: 'Log out' }))
-  expect(screen.getByRole('button', { name: 'Log in' })).toBeInTheDocument()
+  expect(screen.queryByRole('menu')).toBeNull() // disclosure, not an ARIA menu
+  await userEvent.click(screen.getByRole('button', { name: 'Log out' }))
+  expect(screen.getByRole('button', { name: 'Log in' })).toHaveFocus()
 })
 
 test('mobile menu button toggles a stacked link panel', async () => {

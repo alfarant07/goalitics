@@ -1,4 +1,4 @@
-// Generated from server/db/data.sql — keep in sync. Passwords omitted on purpose.
+// Generated from server/db/data.sql by scripts/gen-seed.py (npm run gen:seed). Do not edit by hand. Passwords omitted on purpose.
 
 export const sport = [
   {"sport_id": 1, "name": "Soccer"},

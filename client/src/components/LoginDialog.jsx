@@ -16,6 +16,7 @@ export default function LoginDialog({ open, onClose }) {
     if (open && !dialog.open) {
       setError('')
       dialog.showModal()
+      dialog.querySelector('input[name=username]').focus()
     } else if (!open && dialog.open) dialog.close()
   }, [open])
 
@@ -60,7 +61,7 @@ export default function LoginDialog({ open, onClose }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Username
-          <input name="username" required autoFocus autoComplete="username" className={inputClass} />
+          <input name="username" required autoComplete="username" className={inputClass} />
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Password

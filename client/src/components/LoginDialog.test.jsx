@@ -29,6 +29,11 @@ test('shows labelled inputs and demo hint', () => {
   expect(screen.getByText('Demo: any seed username, password password123')).toBeInTheDocument()
 })
 
+test('focus starts in the Username input', () => {
+  renderDialog()
+  expect(screen.getByLabelText('Username')).toHaveFocus()
+})
+
 test('wrong password shows error and stays open', async () => {
   const onClose = renderDialog()
   await submit('alex_smith', 'wrong')
