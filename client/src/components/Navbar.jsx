@@ -9,6 +9,7 @@ const LINKS = [
   ['Sports', '/sports'],
   ['Teams', '/teams'],
   ['Players', '/players'],
+  ['Report', '/report'],
 ]
 
 const initials = (username) =>

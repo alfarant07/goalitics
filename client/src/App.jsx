@@ -4,6 +4,8 @@ import LoginDialog from './components/LoginDialog'
 import Navbar from './components/Navbar'
 import ComingSoon from './pages/ComingSoon'
 import Home from './pages/Home'
+import Report from './pages/Report'
+import Teams from './pages/Teams'
 
 export default function App() {
   const [loginOpen, setLoginOpen] = useState(false)
@@ -16,8 +18,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/leagues" element={<ComingSoon title="Leagues" />} />
         <Route path="/sports" element={<ComingSoon title="Sports" />} />
-        <Route path="/teams" element={<ComingSoon title="Teams" />} />
+        <Route path="/teams" element={<Teams />} />
         <Route path="/players" element={<ComingSoon title="Players" />} />
+        <Route path="/report" element={<Report />} />
       </Routes>
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
     </>
