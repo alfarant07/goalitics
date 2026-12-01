@@ -27,10 +27,10 @@ app.get('/api/report', async (req, res) => {
     res.json(rows);
 });
 
-app.listen(PORT,()=>{
-    console.log(`Server running on ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server running on ${PORT}`);
 });
 
-app.get("/",(req,res)=>{
-res.send("Server is running :)");
+app.get("/", (req, res) => {
+  res.send("Server is running :)");
 });
