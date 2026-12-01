@@ -5,7 +5,10 @@ export const QUERIES = {
 FROM team
 ORDER BY name;`,
 
-  player: `SELECT * FROM player;`,
+  player: `SELECT p.*, t.name AS team
+FROM player p
+JOIN team t ON t.team_id = p.team_id
+WHERE p.name LIKE ?;`,
 
   report: `WITH standings AS (
     SELECT l.name AS league, s.year, t.name AS team, le.points,

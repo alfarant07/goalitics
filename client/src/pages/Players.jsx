@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import ShowQuery from '../components/ShowQuery'
 import TeamLogo from '../components/TeamLogo'
 import { QUERIES } from '../data/queries'
 import { initials } from '../data/api'
@@ -9,10 +8,11 @@ const teamLogo = (id, name) => ({ name, logo: `/logos/${id}.png`, ...(teamStyle[
 
 export default function Players() {
   const [players, setPlayers] = useState([])
+  const [search, setSearch] = useState('')
 
   useEffect(() => {
-    fetch('/api/player').then((r) => r.json()).then(setPlayers)
-  }, [])
+    fetch(`/api/player?name=${encodeURIComponent(search)}`).then((r) => r.json()).then(setPlayers)
+  }, [search])
 
   const byTeam = Object.groupBy(players, (p) => p.team)
   const teams = Object.keys(byTeam).sort()
@@ -20,7 +20,8 @@ export default function Players() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="mb-4 font-display text-3xl">Players</h1>
-      <ShowQuery sql={QUERIES.player} />
+      <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search players" className="mb-3 w-full rounded border border-line px-3 py-2" />
+      <pre className="card mb-6 overflow-x-auto p-4 text-sm"><code>{`${QUERIES.player}\n-- ? = '%${search}%'`}</code></pre>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {teams.map((team) => {
           const teamId = byTeam[team][0].team_id
