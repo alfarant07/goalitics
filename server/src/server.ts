@@ -1,12 +1,18 @@
 import express from 'express'
-import mysql from 'mysql2/promise'
+import {db} from './db.js'
+import leagueRoutes from './routes/leagues.js'
 
 const app = express();
-const PORT  = process.env.PORT || 5000;
-const db = mysql.createPool({ host: 'localhost', user: 'root', database: 'sports_app' });
+const PORT  = process.env.PORT || 5001;
 
 app.get('/api/teams', async (req, res) => {
-    const [rows] = await db.query('SELECT team_id, name, country FROM team ORDER BY name');
+    const [rows] = await db.query(`
+        SELECT DISTINCT t.team_id, t.name, t.country, l.league_id, l.name AS league
+        FROM team t
+        LEFT JOIN league_entry le ON le.team_id = t.team_id
+        LEFT JOIN season s ON s.season_id = le.season_id
+        LEFT JOIN league l ON l.league_id = s.league_id
+        ORDER BY league, t.name`);
     res.json(rows);
 });
 
@@ -30,6 +36,8 @@ app.get('/api/report', async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on ${PORT}`);
 });
+
+app.use("/api",leagueRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server is running :)");
