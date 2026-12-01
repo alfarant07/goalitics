@@ -1,6 +1,7 @@
 import express from 'express'
 import {db} from './db.js'
 import leagueRoutes from './routes/leagues.js'
+import playerRoutes from './routes/player.js'
 
 const app = express();
 const PORT  = process.env.PORT || 5001;
@@ -38,6 +39,7 @@ app.listen(PORT, () => {
 });
 
 app.use("/api",leagueRoutes);
+app.use("/api",playerRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server is running :)");
