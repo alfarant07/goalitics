@@ -4,6 +4,7 @@ import LoginDialog from './components/LoginDialog'
 import Navbar from './components/Navbar'
 import ComingSoon from './pages/ComingSoon'
 import Home from './pages/Home'
+import Leagues from './pages/Leagues'
 import Report from './pages/Report'
 import Teams from './pages/Teams'
 
@@ -16,7 +17,7 @@ export default function App() {
       <Navbar onLoginClick={openLogin} />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/leagues" element={<ComingSoon title="Leagues" />} />
+        <Route path="/leagues" element={<Leagues />} />
         <Route path="/sports" element={<ComingSoon title="Sports" />} />
         <Route path="/teams" element={<Teams />} />
         <Route path="/players" element={<ComingSoon title="Players" />} />

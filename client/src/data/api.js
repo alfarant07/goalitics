@@ -19,7 +19,7 @@ const teamInfo = (db, id) => ({
   ...(teamStyle[id] ?? { abbr: '?', colors: ['#111111', '#FFFFFF'] }),
 })
 // "Premier League" -> "PL"; single words keep their first 4 letters ("NBA")
-const initials = (name) =>
+export const initials = (name) =>
   name.includes(' ') ? name.split(' ').map((w) => w[0]).join('').toUpperCase() : name.slice(0, 4).toUpperCase()
 
 export async function login(username, password, db = seed) {
