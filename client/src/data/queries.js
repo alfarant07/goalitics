@@ -1,12 +1,11 @@
 // SQL each /api endpoint runs, shown by <ShowQuery>.
 // shortcut: copied by hand from server routes, so edit both together; upgrade by having the server send its SQL.
 export const QUERIES = {
-  teams: `SELECT DISTINCT t.team_id, t.name, t.country, l.league_id, l.name AS league
-FROM team t
-LEFT JOIN league_entry le ON le.team_id = t.team_id
-LEFT JOIN season s ON s.season_id = le.season_id
-LEFT JOIN league l ON l.league_id = s.league_id
-ORDER BY league, t.name;`,
+  teams: `SELECT team_id, name, country
+FROM team
+ORDER BY name;`,
+
+  player: `SELECT * FROM player;`,
 
   report: `WITH standings AS (
     SELECT l.name AS league, s.year, t.name AS team, le.points,
