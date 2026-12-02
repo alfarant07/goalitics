@@ -6,6 +6,8 @@ import playerRoutes from './routes/player.js'
 const app = express();
 const PORT  = process.env.PORT || 5001;
 
+app.use(express.json());
+
 app.get('/api/teams', async (req, res) => {
     const [rows] = await db.query(`
         SELECT DISTINCT t.team_id, t.name, t.country, l.league_id, l.name AS league

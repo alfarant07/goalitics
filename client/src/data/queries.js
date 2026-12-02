@@ -13,6 +13,9 @@ FROM player p
 JOIN team t ON t.team_id = p.team_id
 WHERE p.name LIKE ?;`,
 
+  insertPlayer: `INSERT INTO player (name, team_id)
+VALUES (?, ?);`,
+
   report: `WITH standings AS (
     SELECT l.name AS league, s.year, t.name AS team, le.points,
            RANK() OVER (PARTITION BY s.season_id ORDER BY le.points DESC) AS place
