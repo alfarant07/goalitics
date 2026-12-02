@@ -29,7 +29,6 @@ FROM standings
 WHERE place = 1
 ORDER BY league, year;`,
 
-  league: `SELECT l.*, s.name AS sport
-FROM league l
-JOIN sport s ON s.sport_id = l.sport_id;`,
+  league: `SELECT l.*
+FROM league l;`,
 }
