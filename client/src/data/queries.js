@@ -1,5 +1,5 @@
 // SQL each /api endpoint runs, shown by <ShowQuery>.
-// shortcut: copied by hand from sReerver routes, so edit both together; upgrade by having the server send its SQL.
+// shortcut: copied by hand from server routes, so edit both together; upgrade by having the server send its SQL.
 export const QUERIES = {
   teams: `SELECT DISTINCT t.team_id, t.name, t.country, l.league_id, l.name AS league
 FROM team t
